@@ -1,0 +1,21 @@
+import { test, expect } from '@playwright/test'
+test('CreateLead Test', async ({ page }) => {
+  await page.goto('http://leaftaps.com/opentaps/control/main');
+  await page.locator('#username').fill('DemoSalesManager')
+  await page.locator('#password').fill('crmsfa')
+  await page.locator('.decorativeSubmit').click()
+  await page.waitForLoadState('networkidle')
+  await page.locator('text=CRM/SFA').click()
+  await page.locator('//a[text()="Leads"]').click()
+  await page.locator('//a[test()="Create Lead"]').click()
+  await page.locator('#createLeadForm_companyName').fill('TestLeaf')
+  await page.locator('#createLeadForm_firstName').fill('Divya')
+  await page.locator('#createLeadForm_lastName').fill('R')
+  await page.locator('#createLeadForm_personalTitle').fill('Ms.')
+  await page.locator('#createLeadForm_generalProfTitle').fill('QA Engineer')
+  await page.locator('#createLeadForm_annualRevenue').fill('500000')
+  await page.locator('#createLeadForm_departmentName').fill('Testing')
+  await page.locator('#createLeadForm_primaryPhoneNumber').fill('9988776655')
+  await page.locator('input[name="submitButton"]').click()
+  await expect(page.locator('#viewLead_companyName_sp')).toBeVisible()
+})
